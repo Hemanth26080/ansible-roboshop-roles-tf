@@ -20,7 +20,7 @@ _Automated Cloud VM Spindown • Zero-Hardcoded Internal DNS Resolution • Idem
 
 Modern cloud engineering requires separating **infrastructure provisioning** from **application configuration management**. This repository demonstrates an enterprise-grade automation workflow that:
 1. **Provisions Compute & Networking**: Deploys 11 dedicated Red Hat Enterprise Linux 9 (RHEL 9) EC2 instances on AWS with custom security groups.
-2. **Automates Dynamic DNS**: Registers private Route 53 DNS records (`*.phemanth.in`) for each microservice, eliminating static hardcoded IP addresses across distributed environments.
+2. **Automates Dynamic DNS**: Registers private Route 53 DNS records (`*.phemanth.com`) for each microservice, eliminating static hardcoded IP addresses across distributed environments.
 3. **Applies Idempotent Configuration**: Executes modular Ansible roles to install system dependencies, configure systemd unit files, configure database schemas, and bootstrap microservices.
 
 **Key Engineering Achievements:**
@@ -41,7 +41,7 @@ Modern cloud engineering requires separating **infrastructure provisioning** fro
 | Component | Responsibility | Technical Details |
 | :--- | :--- | :--- |
 | **Compute Engine** | AWS EC2 Instances | RHEL 9 AMIs on `t3.micro` / `t3.small` with security-hardened firewalls |
-| **DNS & Service Discovery** | AWS Route 53 | Private Hosted Zone (`phemanth.in`) mapping internal IPs dynamically |
+| **DNS & Service Discovery** | AWS Route 53 | Private Hosted Zone (`phemanth.com`) mapping internal IPs dynamically |
 | **Orchestration Tool** | Ansible (2.15+) | Modular roles with `include_role`, handlers, and inventory management |
 | **Web Presentation** | Nginx Reverse Proxy | Port `80` terminating traffic and forwarding `/api/*` requests |
 | **Application Services** | Node.js, Java, Python, Go | Polyglot microservices managed via systemd daemons |
@@ -96,10 +96,10 @@ ansible-playbook -i inventory.ini main.yaml
 ### Step 3: Verify Deployment
 ```bash
 # Test frontend HTTP accessibility
-curl -I http://frontend.phemanth.in
+curl -I http://frontend.phemanth.com
 
 # Verify catalogue service health
-curl -s http://catalogue.phemanth.in:8080/health
+curl -s http://catalogue.phemanth.com:8080/health
 ```
 
 ---
